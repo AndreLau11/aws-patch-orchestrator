@@ -21,7 +21,7 @@ Resultado: **2** - hay instancias omitidas · 1 entorno(s)
 
 ### 🟡 prod
 
-region `us-east-1` · corrida `20261221T211027Z` · lote de 3 · maximo de errores 1 · reinicio `RebootIfNeeded` · proteccion `Patch:Protected=true`
+region `us-east-1` · corrida `20261221T212025Z` · lote de 3 · maximo de errores 1 · reinicio `RebootIfNeeded` · proteccion `Patch:Protected=true`
 
 | Estado | Cantidad |
 |---|---:|
@@ -31,16 +31,16 @@ region `us-east-1` · corrida `20261221T211027Z` · lote de 3 · maximo de error
 
 | Instancia | Nombre | SO | Lote | Resultado | Detalle |
 |---|---|---|---:|---|---|
-| `i-9ff1665ad7d0354e6` | billing-api-01 | linux | - | 🛡️ protegida | protegida: nombre coincide con el patron 'billing-*' |
-| `i-15dd0d4de37aae14b` | db-primary-01 | linux | - | 🛡️ protegida | protegida: etiqueta Patch:Protected=true |
-| `i-baa7ba8afa2510ebf` | legacy-01 | linux | - | 🟡 omitida | ssm_online: no esta registrada en SSM (sin agente o sin rol) |
-| `i-1495a179e8aab199a` | web-05 | linux | - | 🟡 omitida | running: estado stopped: solo se parchan instancias encendidas |
-| `i-8a8cfc5176befef9b` | web-01 | linux | 1 | 🔵 se parcharia | lote 1: AMI 'apo-prepatch-web-01-20261221T211027Z-efef9b' (NoReboot=True) -> AWS-RunPatchBaseline Install, reinicia si hace falta |
-| `i-8e6d8b4fc5529092b` | worker-asg | linux | 1 | 🔵 se parcharia | lote 1: AMI 'apo-prepatch-worker-asg-20261221T211027Z-29092b' (NoReboot=True) -> AWS-RunPatchBaseline Install, reinicia si hace falta |
-| `i-e4513f10d2483f6e1` | worker-asg | linux | 1 | 🔵 se parcharia | lote 1: AMI 'apo-prepatch-worker-asg-20261221T211027Z-83f6e1' (NoReboot=True) -> AWS-RunPatchBaseline Install, reinicia si hace falta |
-| `i-692ace578250a7868` | web-02 | linux | 2 | 🔵 se parcharia | lote 2: AMI 'apo-prepatch-web-02-20261221T211027Z-0a7868' (NoReboot=True) -> AWS-RunPatchBaseline Install, reinicia si hace falta |
-| `i-07ea0f9a47a6f8eb2` | web-03 | linux | 2 | 🔵 se parcharia | lote 2: AMI 'apo-prepatch-web-03-20261221T211027Z-6f8eb2' (NoReboot=True) -> AWS-RunPatchBaseline Install, reinicia si hace falta |
-| `i-09d9e8f0e28de04aa` | web-04 | windows | 2 | 🔵 se parcharia | lote 2: AMI 'apo-prepatch-web-04-20261221T211027Z-de04aa' (NoReboot=True) -> AWS-RunPatchBaseline Install, reinicia si hace falta |
+| `i-4454db389414f8e0f` | billing-api-01 | linux | - | 🛡️ protegida | protegida: nombre coincide con el patron 'billing-*' |
+| `i-dc60881180ff8693c` | db-primary-01 | linux | - | 🛡️ protegida | protegida: etiqueta Patch:Protected=true |
+| `i-84b11596ce3154325` | legacy-01 | linux | - | 🟡 omitida | ssm_online: no esta registrada en SSM (sin agente o sin rol) |
+| `i-3cc375acf7c157bf2` | web-05 | linux | - | 🟡 omitida | running: estado stopped: solo se parchan instancias encendidas |
+| `i-ba1407eab41d893c9` | web-01 | linux | 1 | 🔵 se parcharia | lote 1: AMI 'apo-prepatch-web-01-20261221T212025Z-d893c9' (NoReboot=True) -> AWS-RunPatchBaseline Install, reinicia si hace falta |
+| `i-6a54bf7d64b2653c2` | worker-asg | linux | 1 | 🔵 se parcharia | lote 1: AMI 'apo-prepatch-worker-asg-20261221T212025Z-2653c2' (NoReboot=True) -> AWS-RunPatchBaseline Install, reinicia si hace falta |
+| `i-82b59cf1fd60680c1` | worker-asg | linux | 1 | 🔵 se parcharia | lote 1: AMI 'apo-prepatch-worker-asg-20261221T212025Z-0680c1' (NoReboot=True) -> AWS-RunPatchBaseline Install, reinicia si hace falta |
+| `i-862b3c48094d8c532` | web-02 | linux | 2 | 🔵 se parcharia | lote 2: AMI 'apo-prepatch-web-02-20261221T212025Z-d8c532' (NoReboot=True) -> AWS-RunPatchBaseline Install, reinicia si hace falta |
+| `i-6c7cb35f3aa9ef595` | web-03 | linux | 2 | 🔵 se parcharia | lote 2: AMI 'apo-prepatch-web-03-20261221T212025Z-9ef595' (NoReboot=True) -> AWS-RunPatchBaseline Install, reinicia si hace falta |
+| `i-d2e199df70f41ab6a` | web-04 | windows | 2 | 🔵 se parcharia | lote 2: AMI 'apo-prepatch-web-04-20261221T212025Z-41ab6a' (NoReboot=True) -> AWS-RunPatchBaseline Install, reinicia si hace falta |
 
 #### Lotes
 
@@ -53,25 +53,25 @@ region `us-east-1` · corrida `20261221T211027Z` · lote de 3 · maximo de error
 
 | Instancia | running | SSM | plataforma | plan de backup | disco |
 |---|---|---|---|---|---|
-| `i-baa7ba8afa2510ebf` | ✅ estado running | ❌ no esta registrada en SSM (sin agente o sin rol) | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
-| `i-8a8cfc5176befef9b` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
-| `i-692ace578250a7868` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
-| `i-07ea0f9a47a6f8eb2` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
-| `i-09d9e8f0e28de04aa` | ✅ estado running | ✅ PingStatus=Online | ✅ windows | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
-| `i-1495a179e8aab199a` | ❌ estado stopped: solo se parchan instancias encendidas | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
-| `i-8e6d8b4fc5529092b` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por worker-backup/worker-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
-| `i-e4513f10d2483f6e1` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por worker-backup/worker-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
+| `i-84b11596ce3154325` | ✅ estado running | ❌ no esta registrada en SSM (sin agente o sin rol) | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
+| `i-ba1407eab41d893c9` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
+| `i-862b3c48094d8c532` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
+| `i-6c7cb35f3aa9ef595` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
+| `i-d2e199df70f41ab6a` | ✅ estado running | ✅ PingStatus=Online | ✅ windows | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
+| `i-3cc375acf7c157bf2` | ❌ estado stopped: solo se parchan instancias encendidas | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
+| `i-6a54bf7d64b2653c2` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por worker-backup/worker-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
+| `i-82b59cf1fd60680c1` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por worker-backup/worker-backup-seleccion | ⏭️ saltado en simulacro (se mide por SSM al correr con --apply) |
 
 #### Respaldos AMI
 
 | Instancia | AMI | Nombre |
 |---|---|---|
-| `i-8e6d8b4fc5529092b` | (se crearia) | apo-prepatch-worker-asg-20261221T211027Z-29092b |
-| `i-e4513f10d2483f6e1` | (se crearia) | apo-prepatch-worker-asg-20261221T211027Z-83f6e1 |
-| `i-8a8cfc5176befef9b` | (se crearia) | apo-prepatch-web-01-20261221T211027Z-efef9b |
-| `i-692ace578250a7868` | (se crearia) | apo-prepatch-web-02-20261221T211027Z-0a7868 |
-| `i-07ea0f9a47a6f8eb2` | (se crearia) | apo-prepatch-web-03-20261221T211027Z-6f8eb2 |
-| `i-09d9e8f0e28de04aa` | (se crearia) | apo-prepatch-web-04-20261221T211027Z-de04aa |
+| `i-6a54bf7d64b2653c2` | (se crearia) | apo-prepatch-worker-asg-20261221T212025Z-2653c2 |
+| `i-82b59cf1fd60680c1` | (se crearia) | apo-prepatch-worker-asg-20261221T212025Z-0680c1 |
+| `i-ba1407eab41d893c9` | (se crearia) | apo-prepatch-web-01-20261221T212025Z-d893c9 |
+| `i-862b3c48094d8c532` | (se crearia) | apo-prepatch-web-02-20261221T212025Z-d8c532 |
+| `i-6c7cb35f3aa9ef595` | (se crearia) | apo-prepatch-web-03-20261221T212025Z-9ef595 |
+| `i-d2e199df70f41ab6a` | (se crearia) | apo-prepatch-web-04-20261221T212025Z-41ab6a |
 
 > Auditoria de operaciones de escritura: 0 ejecutada(s), 0 bloqueada(s) por el guardia.
 
@@ -87,7 +87,7 @@ Resultado: **1** - hay fallos · 1 entorno(s)
 
 ### 🔴 prod
 
-region `us-east-1` · corrida `20261221T211027Z` · lote de 3 · maximo de errores 1 · reinicio `RebootIfNeeded` · proteccion `Patch:Protected=true`
+region `us-east-1` · corrida `20261221T212025Z` · lote de 3 · maximo de errores 1 · reinicio `RebootIfNeeded` · proteccion `Patch:Protected=true`
 
 | Estado | Cantidad |
 |---|---:|
@@ -98,16 +98,16 @@ region `us-east-1` · corrida `20261221T211027Z` · lote de 3 · maximo de error
 
 | Instancia | Nombre | SO | Lote | Resultado | Detalle |
 |---|---|---|---:|---|---|
-| `i-9ff1665ad7d0354e6` | billing-api-01 | linux | - | 🛡️ protegida | protegida: nombre coincide con el patron 'billing-*' |
-| `i-15dd0d4de37aae14b` | db-primary-01 | linux | - | 🛡️ protegida | protegida: etiqueta Patch:Protected=true |
-| `i-baa7ba8afa2510ebf` | legacy-01 | linux | - | 🟡 omitida | ssm_online: no esta registrada en SSM (sin agente o sin rol) |
-| `i-09d9e8f0e28de04aa` | web-04 | windows | - | 🟡 omitida | disk: 6 GB libres, minimo 10 GB |
-| `i-1495a179e8aab199a` | web-05 | linux | - | 🟡 omitida | running: estado stopped: solo se parchan instancias encendidas |
-| `i-8a8cfc5176befef9b` | web-01 | linux | 1 | 🟢 parchada | parchada y verificada |
-| `i-8e6d8b4fc5529092b` | worker-asg | linux | 1 | 🔴 FALLO | command: AWS-RunPatchBaseline: Failed; patch_state: sin PatchState registrado |
-| `i-e4513f10d2483f6e1` | worker-asg | linux | 1 | 🟢 parchada | parchada y verificada |
-| `i-692ace578250a7868` | web-02 | linux | 2 | 🟢 parchada | parchada y verificada |
-| `i-07ea0f9a47a6f8eb2` | web-03 | linux | 2 | 🟢 parchada | parchada y verificada |
+| `i-4454db389414f8e0f` | billing-api-01 | linux | - | 🛡️ protegida | protegida: nombre coincide con el patron 'billing-*' |
+| `i-dc60881180ff8693c` | db-primary-01 | linux | - | 🛡️ protegida | protegida: etiqueta Patch:Protected=true |
+| `i-84b11596ce3154325` | legacy-01 | linux | - | 🟡 omitida | ssm_online: no esta registrada en SSM (sin agente o sin rol) |
+| `i-d2e199df70f41ab6a` | web-04 | windows | - | 🟡 omitida | disk: 6 GB libres, minimo 10 GB |
+| `i-3cc375acf7c157bf2` | web-05 | linux | - | 🟡 omitida | running: estado stopped: solo se parchan instancias encendidas |
+| `i-ba1407eab41d893c9` | web-01 | linux | 1 | 🟢 parchada | parchada y verificada |
+| `i-6a54bf7d64b2653c2` | worker-asg | linux | 1 | 🟢 parchada | parchada y verificada |
+| `i-82b59cf1fd60680c1` | worker-asg | linux | 1 | 🔴 FALLO | command: AWS-RunPatchBaseline: Failed; patch_state: sin PatchState registrado |
+| `i-862b3c48094d8c532` | web-02 | linux | 2 | 🟢 parchada | parchada y verificada |
+| `i-6c7cb35f3aa9ef595` | web-03 | linux | 2 | 🟢 parchada | parchada y verificada |
 
 #### Lotes
 
@@ -120,34 +120,34 @@ region `us-east-1` · corrida `20261221T211027Z` · lote de 3 · maximo de error
 
 | Instancia | running | SSM | plataforma | plan de backup | disco |
 |---|---|---|---|---|---|
-| `i-baa7ba8afa2510ebf` | ✅ estado running | ❌ no esta registrada en SSM (sin agente o sin rol) | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ no se mide: la instancia ya fallo otro chequeo |
-| `i-8a8cfc5176befef9b` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ✅ 40 GB libres (minimo 2) |
-| `i-692ace578250a7868` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ✅ 40 GB libres (minimo 2) |
-| `i-07ea0f9a47a6f8eb2` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ✅ 40 GB libres (minimo 2) |
-| `i-09d9e8f0e28de04aa` | ✅ estado running | ✅ PingStatus=Online | ✅ windows | ✅ cubierta por daily-backup/daily-backup-seleccion | ❌ 6 GB libres, minimo 10 GB |
-| `i-1495a179e8aab199a` | ❌ estado stopped: solo se parchan instancias encendidas | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ no se mide: la instancia ya fallo otro chequeo |
-| `i-8e6d8b4fc5529092b` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por worker-backup/worker-backup-seleccion | ✅ 40 GB libres (minimo 2) |
-| `i-e4513f10d2483f6e1` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por worker-backup/worker-backup-seleccion | ✅ 40 GB libres (minimo 2) |
+| `i-84b11596ce3154325` | ✅ estado running | ❌ no esta registrada en SSM (sin agente o sin rol) | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ no se mide: la instancia ya fallo otro chequeo |
+| `i-ba1407eab41d893c9` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ✅ 40 GB libres (minimo 2) |
+| `i-862b3c48094d8c532` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ✅ 40 GB libres (minimo 2) |
+| `i-6c7cb35f3aa9ef595` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ✅ 40 GB libres (minimo 2) |
+| `i-d2e199df70f41ab6a` | ✅ estado running | ✅ PingStatus=Online | ✅ windows | ✅ cubierta por daily-backup/daily-backup-seleccion | ❌ 6 GB libres, minimo 10 GB |
+| `i-3cc375acf7c157bf2` | ❌ estado stopped: solo se parchan instancias encendidas | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por daily-backup/daily-backup-seleccion | ⏭️ no se mide: la instancia ya fallo otro chequeo |
+| `i-6a54bf7d64b2653c2` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por worker-backup/worker-backup-seleccion | ✅ 40 GB libres (minimo 2) |
+| `i-82b59cf1fd60680c1` | ✅ estado running | ✅ PingStatus=Online | ✅ linux | ✅ cubierta por worker-backup/worker-backup-seleccion | ✅ 40 GB libres (minimo 2) |
 
 #### Respaldos AMI
 
 | Instancia | AMI | Nombre |
 |---|---|---|
-| `i-8e6d8b4fc5529092b` | `ami-a9113665ddf8b1fbe` | apo-prepatch-worker-asg-20261221T211027Z-29092b |
-| `i-e4513f10d2483f6e1` | `ami-e07e233c6de20d382` | apo-prepatch-worker-asg-20261221T211027Z-83f6e1 |
-| `i-8a8cfc5176befef9b` | `ami-ee75d1bab36f65173` | apo-prepatch-web-01-20261221T211027Z-efef9b |
-| `i-692ace578250a7868` | `ami-3ab11f3973d9d8415` | apo-prepatch-web-02-20261221T211027Z-0a7868 |
-| `i-07ea0f9a47a6f8eb2` | `ami-f102e611314539ba6` | apo-prepatch-web-03-20261221T211027Z-6f8eb2 |
+| `i-6a54bf7d64b2653c2` | `ami-2bc3693362a204f53` | apo-prepatch-worker-asg-20261221T212025Z-2653c2 |
+| `i-82b59cf1fd60680c1` | `ami-859712813a8fb9e45` | apo-prepatch-worker-asg-20261221T212025Z-0680c1 |
+| `i-ba1407eab41d893c9` | `ami-94e0c331cca84b677` | apo-prepatch-web-01-20261221T212025Z-d893c9 |
+| `i-862b3c48094d8c532` | `ami-26b83d5e3dbd66868` | apo-prepatch-web-02-20261221T212025Z-d8c532 |
+| `i-6c7cb35f3aa9ef595` | `ami-5d3af6673ded5c3f2` | apo-prepatch-web-03-20261221T212025Z-9ef595 |
 
 #### Verificacion
 
 | Instancia | Comando | running | SSM | PatchState |
 |---|---|---|---|---|
-| `i-8e6d8b4fc5529092b` | ❌ AWS-RunPatchBaseline: Failed | ✅ estado running | ✅ PingStatus=Online | ❌ sin PatchState registrado |
-| `i-e4513f10d2483f6e1` | ✅ AWS-RunPatchBaseline: Success | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
-| `i-8a8cfc5176befef9b` | ✅ AWS-RunPatchBaseline: Success | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
-| `i-692ace578250a7868` | ✅ AWS-RunPatchBaseline: Success | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
-| `i-07ea0f9a47a6f8eb2` | ✅ AWS-RunPatchBaseline: Success | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
+| `i-6a54bf7d64b2653c2` | ✅ AWS-RunPatchBaseline: Success | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
+| `i-82b59cf1fd60680c1` | ❌ AWS-RunPatchBaseline: Failed | ✅ estado running | ✅ PingStatus=Online | ❌ sin PatchState registrado |
+| `i-ba1407eab41d893c9` | ✅ AWS-RunPatchBaseline: Success | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
+| `i-862b3c48094d8c532` | ✅ AWS-RunPatchBaseline: Success | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
+| `i-6c7cb35f3aa9ef595` | ✅ AWS-RunPatchBaseline: Success | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
 
 > Auditoria de operaciones de escritura: 14 ejecutada(s), 0 bloqueada(s) por el guardia.
 
@@ -163,7 +163,7 @@ Resultado: **1** - hay fallos · 1 entorno(s)
 
 ### 🔴 prod
 
-region `us-east-1` · corrida `20261221T211107Z`
+region `us-east-1` · corrida `20261221T212105Z`
 
 | Estado | Cantidad |
 |---|---:|
@@ -173,23 +173,23 @@ region `us-east-1` · corrida `20261221T211107Z`
 
 | Instancia | Nombre | SO | Lote | Resultado | Detalle |
 |---|---|---|---:|---|---|
-| `i-9ff1665ad7d0354e6` | billing-api-01 | linux | - | 🛡️ protegida | protegida: nombre coincide con el patron 'billing-*' |
-| `i-15dd0d4de37aae14b` | db-primary-01 | linux | - | 🛡️ protegida | protegida: etiqueta Patch:Protected=true |
-| `i-8a8cfc5176befef9b` | web-01 | linux | - | 🟢 verificada | verificada: running, SSM Online y sin parches faltantes |
-| `i-692ace578250a7868` | web-02 | linux | - | 🟢 verificada | verificada: running, SSM Online y sin parches faltantes |
-| `i-07ea0f9a47a6f8eb2` | web-03 | linux | - | 🟢 verificada | verificada: running, SSM Online y sin parches faltantes |
-| `i-8e6d8b4fc5529092b` | worker-asg | linux | - | 🔴 FALLO | patch_state: sin PatchState registrado |
-| `i-e4513f10d2483f6e1` | worker-asg | linux | - | 🟢 verificada | verificada: running, SSM Online y sin parches faltantes |
+| `i-4454db389414f8e0f` | billing-api-01 | linux | - | 🛡️ protegida | protegida: nombre coincide con el patron 'billing-*' |
+| `i-dc60881180ff8693c` | db-primary-01 | linux | - | 🛡️ protegida | protegida: etiqueta Patch:Protected=true |
+| `i-ba1407eab41d893c9` | web-01 | linux | - | 🟢 verificada | verificada: running, SSM Online y sin parches faltantes |
+| `i-862b3c48094d8c532` | web-02 | linux | - | 🟢 verificada | verificada: running, SSM Online y sin parches faltantes |
+| `i-6c7cb35f3aa9ef595` | web-03 | linux | - | 🟢 verificada | verificada: running, SSM Online y sin parches faltantes |
+| `i-6a54bf7d64b2653c2` | worker-asg | linux | - | 🟢 verificada | verificada: running, SSM Online y sin parches faltantes |
+| `i-82b59cf1fd60680c1` | worker-asg | linux | - | 🔴 FALLO | patch_state: sin PatchState registrado |
 
 #### Verificacion
 
 | Instancia | Comando | running | SSM | PatchState |
 |---|---|---|---|---|
-| `i-8e6d8b4fc5529092b` | - | ✅ estado running | ✅ PingStatus=Online | ❌ sin PatchState registrado |
-| `i-e4513f10d2483f6e1` | - | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
-| `i-8a8cfc5176befef9b` | - | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
-| `i-692ace578250a7868` | - | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
-| `i-07ea0f9a47a6f8eb2` | - | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
+| `i-6a54bf7d64b2653c2` | - | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
+| `i-82b59cf1fd60680c1` | - | ✅ estado running | ✅ PingStatus=Online | ❌ sin PatchState registrado |
+| `i-ba1407eab41d893c9` | - | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
+| `i-862b3c48094d8c532` | - | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
+| `i-6c7cb35f3aa9ef595` | - | ✅ estado running | ✅ PingStatus=Online | ✅ Missing=0 Failed=0 |
 
 > Auditoria de operaciones de escritura: 0 ejecutada(s), 0 bloqueada(s) por el guardia.
 
@@ -205,18 +205,18 @@ Resultado: **0** - todo bien · 1 entorno(s)
 
 ### 🟢 prod
 
-region `us-east-1` · corrida `20261222T211107Z` · AMIs de mas de 30 dias · se conservan 1 por instancia
+region `us-east-1` · corrida `20261222T212105Z` · AMIs de mas de 30 dias · se conservan 1 por instancia
 
 #### Limpieza de AMIs de respaldo
 
 | AMI | Nombre | Creada | Dias | Instancia origen | Accion | Motivo |
 |---|---|---|---:|---|---|---|
-| `ami-b1f86b1ac818904e7` | apo-prepatch-web-01-old-a | 2026-10-07 21:11 | 76 | `i-8a8cfc5176befef9b` | 🗑️ se borraria | creada por la herramienta, 76 dias (limite 30) |
-| `ami-748bc97aaa99bb4d9` | apo-prepatch-web-01-old-b | 2026-11-11 21:11 | 41 | `i-8a8cfc5176befef9b` | 🗑️ se borraria | creada por la herramienta, 41 dias (limite 30) |
-| `ami-a9113665ddf8b1fbe` | apo-prepatch-worker-asg-20261221T211027Z-29092b | 2026-12-21 21:10 | 1 | `i-8e6d8b4fc5529092b` | conservada | solo 1 dias (limite 30) |
-| `ami-e07e233c6de20d382` | apo-prepatch-worker-asg-20261221T211027Z-83f6e1 | 2026-12-21 21:10 | 1 | `i-e4513f10d2483f6e1` | conservada | solo 1 dias (limite 30) |
-| `ami-ee75d1bab36f65173` | apo-prepatch-web-01-20261221T211027Z-efef9b | 2026-12-21 21:10 | 1 | `i-8a8cfc5176befef9b` | conservada | solo 1 dias (limite 30) |
-| `ami-3ab11f3973d9d8415` | apo-prepatch-web-02-20261221T211027Z-0a7868 | 2026-12-21 21:10 | 1 | `i-692ace578250a7868` | conservada | solo 1 dias (limite 30) |
-| `ami-f102e611314539ba6` | apo-prepatch-web-03-20261221T211027Z-6f8eb2 | 2026-12-21 21:10 | 1 | `i-07ea0f9a47a6f8eb2` | conservada | solo 1 dias (limite 30) |
+| `ami-e45db4637c4b613ba` | apo-prepatch-web-01-old-a | 2026-10-07 21:21 | 76 | `i-ba1407eab41d893c9` | 🗑️ se borraria | creada por la herramienta, 76 dias (limite 30) |
+| `ami-b4c0dbd20d2de6e9b` | apo-prepatch-web-01-old-b | 2026-11-11 21:21 | 41 | `i-ba1407eab41d893c9` | 🗑️ se borraria | creada por la herramienta, 41 dias (limite 30) |
+| `ami-2bc3693362a204f53` | apo-prepatch-worker-asg-20261221T212025Z-2653c2 | 2026-12-21 21:20 | 1 | `i-6a54bf7d64b2653c2` | conservada | solo 1 dias (limite 30) |
+| `ami-859712813a8fb9e45` | apo-prepatch-worker-asg-20261221T212025Z-0680c1 | 2026-12-21 21:20 | 1 | `i-82b59cf1fd60680c1` | conservada | solo 1 dias (limite 30) |
+| `ami-94e0c331cca84b677` | apo-prepatch-web-01-20261221T212025Z-d893c9 | 2026-12-21 21:20 | 1 | `i-ba1407eab41d893c9` | conservada | solo 1 dias (limite 30) |
+| `ami-26b83d5e3dbd66868` | apo-prepatch-web-02-20261221T212025Z-d8c532 | 2026-12-21 21:20 | 1 | `i-862b3c48094d8c532` | conservada | solo 1 dias (limite 30) |
+| `ami-5d3af6673ded5c3f2` | apo-prepatch-web-03-20261221T212025Z-9ef595 | 2026-12-21 21:20 | 1 | `i-6c7cb35f3aa9ef595` | conservada | solo 1 dias (limite 30) |
 
 > Auditoria de operaciones de escritura: 0 ejecutada(s), 0 bloqueada(s) por el guardia.
