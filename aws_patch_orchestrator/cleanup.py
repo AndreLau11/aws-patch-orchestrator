@@ -80,23 +80,30 @@ def _parse(s) -> datetime:
 
 
 def apply_cleanup(ctx: AwsContext, tool_tag: ToolTagCfg, rows: list[CleanupRow]) -> None:
-    """Ejecuta las filas con action=delete (el cliente guardado rechaza la escritura si no hay --apply)."""
+    """Ejecuta las filas con action=delete (el cliente guardado rechaza la escritura si no hay --apply).
+    Antes de dar de baja la AMI comprueba que TODOS sus snapshots lleven la etiqueta de la herramienta;
+    si alguno no la lleva no se toca nada (ni AMI ni snapshots) y la fila queda en error."""
     for row in rows:
         if row.action != "delete":
             continue
         try:
+            foreign = []
+            if row.snapshots:
+                for snap in ctx.ec2.describe_snapshots(SnapshotIds=row.snapshots).get("Snapshots", []):
+                    if _tags(snap).get(tool_tag.key) != tool_tag.value:
+                        foreign.append(snap["SnapshotId"])
+            if foreign:
+                row.result = "error"
+                row.reason = f"snapshot(s) sin la etiqueta de la herramienta {foreign}: no se borra nada"
+                continue
             ctx.ec2.deregister_image(ImageId=row.ami_id)
         except (ClientError, BotoCoreError) as exc:
             row.result = "error"
-            row.reason = f"deregister_image fallo: {exc}"
+            row.reason = f"no se pudo dar de baja la AMI: {exc}"
             continue
         errors = []
         for sid in row.snapshots:
             try:
-                snap = ctx.ec2.describe_snapshots(SnapshotIds=[sid]).get("Snapshots", [])
-                if not snap or _tags(snap[0]).get(tool_tag.key) != tool_tag.value:
-                    errors.append(f"{sid}: sin la etiqueta de la herramienta, no se borra")
-                    continue
                 ctx.ec2.delete_snapshot(SnapshotId=sid)
             except (ClientError, BotoCoreError) as exc:
                 errors.append(f"{sid}: {exc}")

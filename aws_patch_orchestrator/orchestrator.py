@@ -34,7 +34,7 @@ def _finish(ctx: AwsContext, rep: EnvReport) -> EnvReport:
 
 
 def _record(inst: Instance) -> InstanceRecord:
-    return InstanceRecord(id=inst.id, name=inst.name, platform=inst.platform, asg=inst.asg)
+    return InstanceRecord(id=inst.id, name=inst.name or inst.asg, platform=inst.platform, asg=inst.asg)
 
 
 # ------------------------------------------------------------------ plan / run
@@ -182,10 +182,13 @@ def verify_env(ctx: AwsContext, env: EnvConfig, previous_run: Path | None = None
             r.set(PROTECTED, "select", f"protegida: {why}")
             rep.records.append(r)
         since = None
-        names = {i.id: i.name for i in sel.targets}
+        names = {i.id: i.name or i.asg for i in sel.targets}
+        platforms: dict[str, str] = {}
         ids = [i.id for i in sel.targets]
         if previous_run is not None:
             prev = json.loads(Path(previous_run).read_text(encoding="utf-8"))
+            if "environments" in prev:   # formato de write_reports: {"exit_code", "environments": [...]}
+                prev = next(e for e in prev["environments"] if e["env"] == env.name)
             since = datetime.fromisoformat(prev["started_at"])
             rep.settings["based_on_run"] = prev.get("run_id", "")
             ids = []
@@ -193,9 +196,10 @@ def verify_env(ctx: AwsContext, env: EnvConfig, previous_run: Path | None = None
                 if rec["status"] in (PATCHED, FAILED) and rec["stage"] in ("verify", "patch") and rec["id"] not in protected:
                     ids.append(rec["id"])
                     names[rec["id"]] = rec["name"]
+                    platforms[rec["id"]] = rec["platform"]
         ver = verify_instances(ctx, env.verify, ids, commands=None, since=since)
         for iid in ids:
-            r = InstanceRecord(id=iid, name=names.get(iid, ""))
+            r = InstanceRecord(id=iid, name=names.get(iid, ""), platform=platforms.get(iid, "unknown"))
             r.verification = ver[iid]
             bad = [c for c in r.verification if c.status == FAIL]
             if bad:
@@ -203,7 +207,7 @@ def verify_env(ctx: AwsContext, env: EnvConfig, previous_run: Path | None = None
             else:
                 r.set(PATCHED, "verify", "verificada: running, SSM Online y sin parches faltantes")
             rep.records.append(r)
-    except (ClientError, BotoCoreError, OSError, KeyError, ValueError) as exc:
+    except (ClientError, BotoCoreError, OSError, KeyError, ValueError, StopIteration) as exc:
         rep.errors.append(f"no se pudo verificar: {exc}")
     return _finish(ctx, rep)
 

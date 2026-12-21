@@ -35,7 +35,7 @@ class BackupResult:
 
 
 def ami_name(cfg: BackupCfg, inst: Instance, run_id: str) -> str:
-    base = re.sub(r"[^A-Za-z0-9\-_.]", "-", inst.name or inst.id).strip("-") or inst.id
+    base = re.sub(r"[^A-Za-z0-9\-_.]", "-", inst.name or inst.asg or inst.id).strip("-") or inst.id
     return f"{cfg.name_prefix}-{base}-{run_id}-{inst.id[-6:]}"[:127]
 
 

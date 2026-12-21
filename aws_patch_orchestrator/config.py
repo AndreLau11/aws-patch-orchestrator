@@ -107,6 +107,8 @@ class EnvConfig:
             "operation": self.patching.operation,
             "ami_no_reboot": self.backup.no_reboot,
             "protection_tag": f"{self.protection.tag_key}={self.protection.tag_value}",
+            "cleanup_older_than_days": self.cleanup.older_than_days,
+            "cleanup_keep_latest": self.cleanup.keep_latest_per_instance,
             "protection_patterns": len(self.protection.name_patterns)
             + len(self.protection.id_patterns)
             + len(self.protection.asg_patterns),

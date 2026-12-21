@@ -43,7 +43,14 @@ class FakeClock:
 
 
 def attach(client: Any, handlers: dict[str, Callable[[dict], dict]]) -> None:
-    """Hace que las operaciones de `handlers` (nombre de API en CamelCase) las responda Python."""
+    """Hace que las operaciones de `handlers` (nombre de API en CamelCase) las responda Python.
+    Si el cliente ya estaba enganchado, los handlers nuevos reemplazan a los anteriores (util para inyectar fallos)."""
+    existing = getattr(client, "_sim_handlers", None)
+    if existing is not None:
+        existing.update(handlers)
+        return
+    handlers = dict(handlers)
+    client._sim_handlers = handlers
 
     def stash(params, context, **kw):
         context["_sim_params"] = params

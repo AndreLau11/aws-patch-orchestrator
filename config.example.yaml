@@ -1,0 +1,71 @@
+# config.example.yaml - copia este archivo a config.yaml y ajusta los valores.
+# config.yaml esta en .gitignore: nunca se sube al repositorio.
+#
+# Las opciones se resuelven en capas: valores de fabrica < `defaults:` < lo que pongas en cada entorno.
+# Cualquier clave desconocida se rechaza (codigo de salida 3), asi un error de tipeo no pasa en silencio.
+
+output_dir: reports               # aqui se guardan los reportes .md y .json de cada corrida
+
+defaults:
+  region: us-east-1
+
+  # --- Instancias que NUNCA se tocan, aunque coincidan con los objetivos o se pidan por ID ---
+  protection:
+    tag_key: "Patch:Protected"    # etiqueta de proteccion
+    tag_value: "true"             # valor que la activa (no distingue mayusculas)
+    name_patterns: ["*-primary-*", "billing-*"]   # comodines sobre la etiqueta Name
+    id_patterns: []               # comodines sobre el ID, p. ej. "i-0abc*"
+    asg_patterns: ["payments-*"]  # comodines sobre el nombre del ASG
+
+  # --- Revision previa: si algo falla, la instancia se omite con motivo ---
+  precheck:
+    check_disk: true              # en simulacro se salta (requiere un comando SSM de solo lectura)
+    min_free_gb_linux: 2
+    min_free_gb_windows: 10
+    require_backup_plan: true     # debe pertenecer a un plan de AWS Backup
+
+  # --- Respaldo AMI previo al parche ---
+  backup:
+    no_reboot: true               # create_image con NoReboot
+    retention_days: 7             # se anota en la etiqueta apo:expires-at
+    name_prefix: apo-prepatch
+    wait_timeout_seconds: 3600
+
+  # --- Parche por lotes ---
+  patching:
+    batch_size: 5                 # instancias por lote
+    max_errors: 1                 # se detiene si los fallos acumulados SUPERAN este numero
+    reboot_option: RebootIfNeeded # o NoReboot
+    operation: Install            # o Scan (solo escanea)
+    command_timeout_seconds: 3600
+
+  # --- Verificacion posterior ---
+  verify:
+    wait_online_seconds: 900      # espera a que SSM vuelva a Online tras un reinicio
+    max_missing: 0                # parches faltantes tolerados
+    fail_on_pending_reboot: false
+
+  # --- Limpieza de AMIs de respaldo (solo las creadas por la herramienta) ---
+  cleanup:
+    older_than_days: 30
+    keep_latest_per_instance: 1   # siempre se conserva la mas reciente de cada instancia
+
+  # --- Etiqueta que identifica lo que la herramienta crea ---
+  tool_tag:
+    key: ManagedBy
+    value: aws-patch-orchestrator
+
+environments:
+  prod:
+    profile: example-prod         # perfil de ~/.aws/config; omitelo para usar la cadena de credenciales por defecto
+    targets:
+      tags: { "Patch:Group": monthly }
+    patching: { batch_size: 3, max_errors: 1 }
+
+  staging:
+    profile: example-staging
+    region: us-west-2
+    targets:
+      asg_names: [worker-asg]
+      instance_ids: []
+    patching: { batch_size: 10, reboot_option: NoReboot }

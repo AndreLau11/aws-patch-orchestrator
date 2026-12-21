@@ -33,16 +33,27 @@ def render_markdown(reports: list[EnvReport]) -> str:
             f"mode: {mode}", f"exit_code: {worst}", "---", ""]
     out.append(f"# Reporte de parches ({cmd}) - {first.started_at.strftime('%Y-%m-%d %H:%M UTC') if first else ''}")
     out.append("")
-    banner = ("**Modo: SIMULACRO (dry-run).** No se ejecuto ninguna escritura en AWS."
-              if mode == "dry-run" else "**Modo: APPLY.** Se ejecutaron operaciones de escritura (ver auditoria).")
+    if cmd == "verify":
+        banner = "**Modo: solo lectura.** `verify` nunca escribe en AWS."
+    elif mode == "dry-run":
+        banner = "**Modo: SIMULACRO (dry-run).** No se ejecuto ninguna escritura en AWS."
+    else:
+        banner = "**Modo: APPLY.** Se ejecutaron operaciones de escritura (ver auditoria)."
     out += [banner, "", f"Resultado: **{worst}** - {EXIT_TEXT[worst]} · {len(reports)} entorno(s)", ""]
 
     for rep in reports:
         c = rep.counts()
         out.append(f"## {ICON.get(PATCHED if rep.exit_code() == 0 else FAILED if rep.exit_code() == 1 else SKIPPED)} {rep.env}")
         out.append("")
-        out.append(f"region `{rep.region}` · corrida `{rep.run_id}` · lote de {rep.settings.get('batch_size')} · "
-                   f"maximo de errores {rep.settings.get('max_errors')} · reinicio `{rep.settings.get('reboot_option')}`")
+        if rep.command == "cleanup":
+            out.append(f"region `{rep.region}` · corrida `{rep.run_id}` · AMIs de mas de {rep.settings.get('cleanup_older_than_days')} dias · "
+                       f"se conservan {rep.settings.get('cleanup_keep_latest')} por instancia")
+        elif rep.command == "verify":
+            out.append(f"region `{rep.region}` · corrida `{rep.run_id}`")
+        else:
+            out.append(f"region `{rep.region}` · corrida `{rep.run_id}` · lote de {rep.settings.get('batch_size')} · "
+                       f"maximo de errores {rep.settings.get('max_errors')} · reinicio `{rep.settings.get('reboot_option')}` · "
+                       f"proteccion `{rep.settings.get('protection_tag')}`")
         out.append("")
         for e in rep.errors:
             out.append(f"> 🔴 **Error:** {_esc(e)}")
