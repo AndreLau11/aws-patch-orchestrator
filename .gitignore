@@ -1,0 +1,21 @@
+# Configuración local (la de ejemplo sí se versiona)
+config.yaml
+config.local.yaml
+
+# Entornos y caché de Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Salidas y logs de corridas reales
+reports/
+salidas/
+logs/
+*.log
